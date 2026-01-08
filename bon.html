@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nota</title>
+<link rel="stylesheet" href="bon.css">
+</head>
+<body>
+<div class="nota">
+<h2>NOTA PEMBELIAN</h2>
+<p>Nota No: .................<br>
+Tanggal: .................<br>
+Kepada: .................</p>
+<h3>RINCIAN BARANG</h3>
+<table id="bonTable">
+<tr><th>QTY</th><th>Nama Barang</th><th>Harga</th><th>Jumlah</th></tr>
+</table>
+<p class="total">JUMLAH TOTAL : Rp <span id="total"></span></p>
+</div>
+
+<script>
+const data = JSON.parse(localStorage.getItem('items')||[]);
+let total=0;
+const t=document.getElementById('bonTable');
+data.forEach(i=>{
+  const j=i.qty*i.harga;
+  total+=j;
+  t.insertRow().innerHTML=`<td>${i.qty}</td><td>${i.nama}</td><td>${i.harga}</td><td>${j}</td>`;
+});
+document.getElementById('total').innerText=total;
+</script>
+</body>
+</html>
